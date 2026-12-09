@@ -1,0 +1,133 @@
+:root {
+  --bg: #17150F; --card: #211E17; --cell: #2A251C; --chip: #2E291F; --btn: #262219;
+  --line: #3A342A; --amber: #E8A84A; --cream: #F3EDE2; --muted: #B7AD9C; --faint: #8F8676;
+  --teal: #9FD3C7; --coral: #F08A6C;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--cream);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.screen { min-height: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 14px); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.top.start { justify-content: flex-start; }
+h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+.icon-btn { width: 44px; height: 44px; border: none; border-radius: 12px; background: var(--btn);
+  display: flex; align-items: center; justify-content: center; }
+.muted { margin: 0; font-size: 13px; color: var(--muted); }
+.spacer { flex: 1; }
+.grow { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; gap: 12px; }
+.card { background: var(--card); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.label { font-size: 12px; color: var(--muted); }
+.caps { text-transform: uppercase; letter-spacing: 0.5px; }
+.title { font-size: 15px; font-weight: 600; }
+.hint { font-size: 12px; color: var(--muted); }
+.link { border: none; background: none; padding: 4px 0; color: var(--amber); font-size: 13px; text-align: left; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+footer { text-align: center; font-size: 12px; color: var(--faint); border-top: 1px solid var(--chip); padding-top: 10px; }
+
+/* tempos */
+.beats { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 22px; }
+.beat { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #5A5245; }
+.beat.first { width: 22px; height: 22px; border-color: var(--amber); }
+.beat.on { background: var(--amber); }
+
+/* bpm */
+.bpm-row { display: flex; align-items: center; justify-content: space-between; }
+.round { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--btn); font-size: 28px; }
+.bpm { border: none; background: none; display: flex; flex-direction: column; align-items: center; }
+#bpm-num { font-size: 88px; font-weight: 700; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+#bpm-hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-row input { flex: 1; }
+.tiny { font-size: 12px; color: var(--muted); }
+input[type=range] { accent-color: var(--amber); height: 28px; }
+.tap { height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--amber); background: none; color: var(--amber); font-weight: 600; }
+.tap:active { background: var(--amber); color: var(--bg); }
+
+/* chips */
+.chips { display: flex; gap: 6px; }
+.chip { flex: 1; height: 40px; border: none; border-radius: 10px; background: var(--chip); font-size: 13px; white-space: nowrap; }
+.chip.sel { background: var(--amber); color: var(--bg); font-weight: 600; }
+
+/* setas */
+.grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 4px; }
+.cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.box { width: 100%; height: 54px; border-radius: 10px; background: var(--cell); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; color: var(--cream); padding: 0; }
+.box.u { color: var(--teal); } .box.x { color: var(--coral); } .box.r { color: var(--faint); }
+/* movimento de agora: só a seta muda para amarelo */
+.box.on { color: var(--amber); }
+.count { font-size: 12px; color: var(--faint); }
+.count.on { color: var(--amber); }
+.legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 12px; color: var(--muted); }
+.legend b { color: var(--cream); } .legend b.up { color: var(--teal); } .legend b.mute { color: var(--coral); }
+
+/* lista de batidas */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.preset { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border-radius: 12px;
+  border: 1px solid var(--chip); background: var(--card); text-align: left; }
+.preset.sel { border-color: var(--amber); background: #2E2716; }
+.preset .name { font-size: 15px; font-weight: 600; } .preset small { display: block; font-size: 12px; color: var(--muted); }
+.preset .glyphs { font-size: 17px; letter-spacing: 2px; color: #D9D0C1; } .preset.sel .glyphs { color: var(--amber); }
+.preset .del { color: var(--coral); font-size: 12px; padding: 8px 0 8px 6px; }
+
+/* botões grandes */
+.wide { height: 52px; border-radius: 14px; font-size: 15px; font-weight: 600; border: 1px solid var(--amber); }
+.wide.outline { background: none; color: var(--amber); }
+.wide.filled { background: var(--amber); color: var(--bg); }
+
+/* rodapé do metrônomo */
+.bottom { display: flex; align-items: center; justify-content: space-between; }
+.info { flex: 1; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.info.right { text-align: right; }
+.play { width: 84px; height: 84px; border-radius: 50%; border: none; background: var(--amber); color: var(--bg);
+  display: flex; align-items: center; justify-content: center; }
+
+/* ajustes */
+.vol-label { width: 70px; font-size: 14px; }
+.toggle { min-height: 44px; } .toggle small { font-size: 12px; color: var(--muted); }
+.steppers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.stepper { background: var(--cell); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.stepper .v { font-size: 18px; font-weight: 700; }
+.reminder-val { min-width: 64px; text-align: right; font-size: 18px; font-weight: 700; color: var(--amber); }
+
+/* interruptor */
+.switch { position: relative; width: 52px; height: 30px; flex: none; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; border-radius: 15px; background: var(--line); transition: background .15s; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--muted); transition: transform .15s, background .15s; }
+.switch input:checked + span { background: var(--amber); }
+.switch input:checked + span::after { transform: translateX(22px); background: var(--bg); }
+.switch input:focus-visible + span { outline: 2px solid var(--cream); outline-offset: 2px; }
+
+/* janela */
+dialog { border: none; border-radius: 18px; background: var(--card); color: var(--cream); width: min(340px, 90vw); padding: 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+dialog h2 { margin: 0 0 8px; font-size: 18px; }
+dialog p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+dialog input { width: 100%; height: 48px; border-radius: 10px; border: 1px solid var(--line); background: var(--cell);
+  color: var(--cream); font-size: 18px; padding: 0 12px; margin-bottom: 14px; }
+.dlg-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+/* setas grandes na tela principal: o bloco cresce e ocupa todo o espaço livre */
+#follow-card.big { flex: 1; min-height: 0; }
+#follow-card.big #follow-area { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+#follow-card.big #grid { flex: 1; grid-auto-rows: 1fr; min-height: 120px; gap: 10px 6px; }
+#grid .cell { min-height: 0; }
+#grid .box { flex: 1; height: auto; min-height: 48px; border-radius: 14px; position: relative; }
+/* a seta é posicionada por cima do quadrado, assim nunca empurra o layout */
+#grid .box svg { position: absolute; left: 10%; top: 9%; width: 80%; height: 82%; }
+#grid .box.r svg, #grid .box.x svg { left: 30%; top: 30%; width: 40%; height: 40%; max-height: 56px; }
+#grid .count { font-size: 15px; }
+
+/* letra do dedo em cima de cada seta (P, i, R, D) */
+.finger { font-size: 15px; font-weight: 700; color: var(--muted); line-height: 1; min-height: 16px; }
+.finger.on { color: var(--amber); }
+.finger.edit { border: 1px dashed var(--line); background: none; border-radius: 8px; width: 100%; height: 30px; color: var(--cream); font-size: 14px; }
+#grid .finger { font-size: 18px; min-height: 20px; }
+.chips .chip#edit-less, .chips .chip#edit-more { flex: none; padding: 0 12px; }
