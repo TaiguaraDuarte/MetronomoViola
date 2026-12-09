@@ -36,6 +36,7 @@ Cada seta dura um clique do metrônomo e a batida se repete em ciclo.
 | Pagode de viola | ↓ ↑ ✕ ↑ ✕ ↑ |
 | Valsa / Valsa caipira | ↓ ↓ ↓ |
 | Xote | ↓ ↓ ↓ ↑ ↓ |
+| Guarânia | ↓ ↑ ↓ ↑ ↓ · (use em 3/4, 2 notas por tempo) |
 
 Legenda: ↓ baixo · ↑ cima · ✕ abafar · · pausa
 
@@ -86,4 +87,4 @@ HTML, CSS e JavaScript puros, sem frameworks e sem etapa de build. Som com a **W
 
 ---
 
-Desenvolvido por **Taiguara Duarte** · Versão 1.0.0
+Desenvolvido por **Taiguara Duarte** · Versão 1.0.1

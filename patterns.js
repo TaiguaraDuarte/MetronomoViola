@@ -11,6 +11,7 @@ export const PRESETS = [
   { name: 'Pagode de viola',      strokes: 'duxuxu', fingers: '' },
   { name: 'Valsa / Valsa caipira', strokes: 'ddd',   fingers: '' },
   { name: 'Xote',                 strokes: 'dddud',  fingers: '' },
+  { name: 'Guarânia',             strokes: 'dudud.', fingers: '' }, // 3/4: ↓↑↓↑↓ + pausa = 6 cliques
 ];
 
 const NEXT = { d: 'u', u: 'x', x: '.', '.': 'd' };
