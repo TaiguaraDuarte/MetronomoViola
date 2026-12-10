@@ -33,8 +33,8 @@ Embaixo das setas aparece a contagem: **número** no ↓ (e no abafado), **"e"**
 | Ritmo | Setas | Compasso | Notas por tempo | bpm |
 |---|---|---|---|---|
 | Toada | ↓ ↑ ↓ ↓ | 4/4 | 1 | 80 |
-| Cateretê | ↓ ↓ ↑ ↑ ↓ | 2/4 | 2 | 100 |
-| Cururu | ↓ ✕ ↑ ↓ ✕ | 2/4 | 2 | 100 |
+| Cateretê | ↓ · · ↓ ↑ · ↑ ↓ | 4/4 | 2 | 99 |
+| Cururu | ↓ ↑ ↓ ✕ | 2/4 | 2 | 85 |
 | Pagode de viola | ↓ ↑ ✕ ↑ ✕ ↑ | 2/4 | 3 | 90 |
 | Valsa / Valsa caipira | ↓ ↓ ↓ | 3/4 | 1 | 110 |
 | Xote | ↓ ↓ ↓ ↑ ↓ | 2/4 | 2 | 90 |
@@ -70,8 +70,8 @@ Em `patterns.js`, cada batida é uma sequência de letras:
 ## Como publicar uma nova versão
 
 1. Faça as mudanças nos arquivos.
-2. Em `app.js`, atualize a versão: `const VERSION = '1.0.2';`
-3. Em `sw.js`, mude o nome do cache: `const CACHE = 'metronomo-1.0.2';`
+2. Em `app.js`, atualize a versão: `const VERSION = '1.0.3';`
+3. Em `sw.js`, mude o nome do cache: `const CACHE = 'metronomo-1.0.3';`
    (sem isso, os celulares podem continuar com a versão antiga)
 4. Suba os arquivos no GitHub. O GitHub Pages atualiza o site em 1 ou 2 minutos.
 
@@ -91,4 +91,4 @@ HTML, CSS e JavaScript puros, sem frameworks e sem etapa de build. Som com a **W
 
 ---
 
-Desenvolvido por **Taiguara Duarte** · Versão 1.0.2
+Desenvolvido por **Taiguara Duarte** · Versão 1.0.3

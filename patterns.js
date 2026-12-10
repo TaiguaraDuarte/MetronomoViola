@@ -8,8 +8,10 @@
 // Ao escolher a batida, o app já ajusta compasso, notas por tempo e andamento.
 export const PRESETS = [
   { name: 'Toada',                 strokes: 'dudd',     fingers: '', beats: 4, subdiv: 1, bpm: 80 },
-  { name: 'Cateretê',              strokes: 'dduud',    fingers: '', beats: 2, subdiv: 2, bpm: 100 },
-  { name: 'Cururu',                strokes: 'dxudx',    fingers: '', beats: 2, subdiv: 2, bpm: 100 },
+  // Cateretê (partitura "Cuitelinho", 4/4, ♩=99): ↓ · · ↓ ↑ · ↑ ↓ — divisão 3+3+2
+  { name: 'Cateretê',              strokes: 'd..du.ud', fingers: '', beats: 4, subdiv: 2, bpm: 99 },
+  // Cururu (partitura "O menino da porteira", 2/4, ♩=85): ↓ ↑ ↓ ✕ em colcheias
+  { name: 'Cururu',                strokes: 'dudx',     fingers: '', beats: 2, subdiv: 2, bpm: 85 },
   { name: 'Pagode de viola',       strokes: 'duxuxu',   fingers: '', beats: 2, subdiv: 3, bpm: 90 },
   { name: 'Valsa / Valsa caipira', strokes: 'ddd',      fingers: '', beats: 3, subdiv: 1, bpm: 110 },
   { name: 'Xote',                  strokes: 'dddud',    fingers: '', beats: 2, subdiv: 2, bpm: 90 },
