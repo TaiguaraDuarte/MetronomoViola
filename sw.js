@@ -1,6 +1,6 @@
 // Deixa o app funcionar sem internet depois da primeira abertura.
 // Ao lançar versão nova, mude o nome do cache (ex.: metronomo-1.0.1) para os celulares baixarem tudo de novo.
-const CACHE = 'metronomo-1.0.1';
+const CACHE = 'metronomo-1.0.2';
 const FILES = ['./', './index.html', './style.css', './app.js', './engine.js', './patterns.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

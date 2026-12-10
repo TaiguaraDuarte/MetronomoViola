@@ -4,14 +4,17 @@
 // Cada seta dura um clique do metrônomo e a batida se repete em ciclo.
 // Fonte: apostila do professor (ritmos 2º a 7º). "ab" = abafar.
 
+// beats = tempos do compasso (2/4, 3/4, 4/4) · subdiv = notas por tempo · bpm = andamento inicial.
+// Ao escolher a batida, o app já ajusta compasso, notas por tempo e andamento.
 export const PRESETS = [
-  { name: 'Toada',                strokes: 'dudd',   fingers: '' },
-  { name: 'Cateretê',             strokes: 'dduud',  fingers: '' },
-  { name: 'Cururu',               strokes: 'dxudx',  fingers: '' },
-  { name: 'Pagode de viola',      strokes: 'duxuxu', fingers: '' },
-  { name: 'Valsa / Valsa caipira', strokes: 'ddd',   fingers: '' },
-  { name: 'Xote',                 strokes: 'dddud',  fingers: '' },
-  { name: 'Guarânia',             strokes: 'dudud.', fingers: '' }, // 3/4: ↓↑↓↑↓ + pausa = 6 cliques
+  { name: 'Toada',                 strokes: 'dudd',     fingers: '', beats: 4, subdiv: 1, bpm: 80 },
+  { name: 'Cateretê',              strokes: 'dduud',    fingers: '', beats: 2, subdiv: 2, bpm: 100 },
+  { name: 'Cururu',                strokes: 'dxudx',    fingers: '', beats: 2, subdiv: 2, bpm: 100 },
+  { name: 'Pagode de viola',       strokes: 'duxuxu',   fingers: '', beats: 2, subdiv: 3, bpm: 90 },
+  { name: 'Valsa / Valsa caipira', strokes: 'ddd',      fingers: '', beats: 3, subdiv: 1, bpm: 110 },
+  { name: 'Xote',                  strokes: 'dddud',    fingers: '', beats: 2, subdiv: 2, bpm: 90 },
+  // Guarânia (partitura "Chalana", 3/4, ♩=85): ↓↑↓↑ colcheias + ↓ semínima (a pausa segura o som)
+  { name: 'Guarânia',              strokes: 'dudud.',   fingers: '', beats: 3, subdiv: 2, bpm: 85 },
 ];
 
 const NEXT = { d: 'u', u: 'x', x: '.', '.': 'd' };
@@ -24,5 +27,11 @@ export const nextFinger = (c) => FINGERS[(FINGERS.indexOf(c) + 1) % FINGERS.leng
 
 /** Garante que fingers tem o mesmo tamanho de strokes. */
 export const fingersOf = (p) => (p.fingers ?? '').padEnd(p.strokes.length, ' ').slice(0, p.strokes.length);
+
+/** Contagem embaixo das setas: número no ↓ e no abafado, "e" no ↑, vazio na pausa. */
+export function countsOf(strokes) {
+  let n = 0;
+  return [...strokes].map((c) => (c === 'd' || c === 'x' ? String(++n) : c === 'u' ? 'e' : ''));
+}
 
 export const GLYPH = { d: '↓', u: '↑', x: '✕', '.': '·' };

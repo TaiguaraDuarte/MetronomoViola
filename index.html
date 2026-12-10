@@ -50,9 +50,12 @@
     <div class="row">
       <div class="grow">
         <div class="title">Seguir as setas</div>
-        <button class="link" id="go-patterns">Batida: <span id="pattern-name"></span> ›</button>
       </div>
       <label class="switch"><input type="checkbox" id="follow" aria-label="Seguir as setas"><span></span></label>
+    </div>
+    <div class="pick">
+      <span class="pick-txt"><small>Batida</small><b id="pattern-name"></b></span>
+      <button class="pick-act" id="go-patterns" aria-label="Trocar batida">Trocar ▾</button>
     </div>
     <div id="follow-area">
       <div id="grid" class="grid"></div>
@@ -76,7 +79,6 @@
     <button class="icon-btn back" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h1>Batidas</h1>
   </header>
-  <p class="muted">Ritmos da apostila do professor. Cada seta dura um clique; a batida se repete em ciclo.</p>
   <div id="preset-list" class="list"></div>
 
   <div class="card">

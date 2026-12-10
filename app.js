@@ -1,12 +1,13 @@
 import { Metronome } from './engine.js';
-import { PRESETS, GLYPH, nextStroke, nextFinger, fingersOf } from './patterns.js';
+import { PRESETS, GLYPH, nextStroke, nextFinger, fingersOf, countsOf } from './patterns.js';
 
 // Versão mostrada no rodapé. Ao lançar atualização, mude aqui e no android/app/build.gradle.
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 
 // ---------------- estado (salvo no celular) ----------------
 const DEFAULTS = {
-  bpm: 72, beats: 4, subdiv: 2, follow: true,
+  // primeira abertura: já começa com o compasso e andamento da 1ª batida
+  bpm: PRESETS[0].bpm, beats: PRESETS[0].beats, subdiv: PRESETS[0].subdiv, follow: true,
   sound: 3, volume: 80, accent: true, countIn: true,
   progressive: false, progStart: 60, progStep: 5, progEvery: 8, progMax: 100,
   reminderOn: true, reminderMin: 30,
@@ -85,10 +86,11 @@ function renderGrid(el, p, current = -1, editable = false) {
   el.innerHTML = gridHtml(p, current, editable);
 }
 
-/** Cada seta: letra do dedo em cima, a seta, e o número do movimento embaixo. */
+/** Cada seta: letra do dedo em cima, a seta, e a contagem embaixo (1 e 2 e…). */
 function gridHtml(p, current = -1, editable = false) {
   const fingers = fingersOf(p);
   const hasLetters = fingers.trim() !== '';
+  const counts = countsOf(p.strokes);
   return [...p.strokes].map((c, i) => {
     const on = i === current;
     const f = fingers[i].trim();
@@ -98,7 +100,7 @@ function gridHtml(p, current = -1, editable = false) {
     const tag = editable ? 'button' : 'div';
     const attrs = editable ? ` data-i="${i}" aria-label="${NAME[c]}, movimento ${i + 1}"` : '';
     return `<div class="cell">${finger}<${tag} class="box ${CLS[c]}${on ? ' on' : ''}"${attrs}>${(editable ? ARROW : ARROW_BIG)[c]}</${tag}>` +
-      `<span class="count${on ? ' on' : ''}">${i + 1}</span></div>`;
+      `<span class="count${on ? ' on' : ''}">${counts[i] || '&nbsp;'}</span></div>`;
   }).join('');
 }
 
@@ -281,7 +283,7 @@ function renderPatterns() {
   $('preset-list').innerHTML = all.map((p, i) => {
     const sel = p.name === editing.name && p.strokes === editing.strokes;
     return `<div class="preset${sel ? ' sel' : ''}" data-i="${i}" role="button" tabindex="0">` +
-      `<div class="grow"><div class="name">${esc(p.name)}</div><small>${fingersOf(p).trim() ? esc(fingersOf(p).replace(/ /g, '·')) + ' · ' : ''}${p.strokes.length} movimentos</small></div>` +
+      `<div class="grow"><div class="name">${esc(p.name)}</div><small>${fingersOf(p).trim() ? esc(fingersOf(p).replace(/ /g, '·')) + ' · ' : ''}${p.beats ? `${p.beats}/4 · ${p.subdiv} por tempo · ${p.bpm} bpm` : `${p.strokes.length} movimentos`}</small></div>` +
       `<span class="glyphs">${[...p.strokes].map((c) => GLYPH[c]).join('')}</span>` +
       (p.custom ? `<button class="del link" data-del="${i - PRESETS.length}">Excluir</button>` : '') +
       `</div>`;
@@ -295,7 +297,7 @@ function renderPatterns() {
       return;
     }
     const row = e.target.closest('.preset');
-    if (row) { const p = all[Number(row.dataset.i)]; editing = { name: p.name, strokes: p.strokes, fingers: fingersOf(p) }; renderPatterns(); }
+    if (row) { const p = all[Number(row.dataset.i)]; editing = { name: p.name, strokes: p.strokes, fingers: fingersOf(p), beats: p.beats, subdiv: p.subdiv, bpm: p.bpm }; renderPatterns(); }
   };
 
   $('edit-name').textContent = editing.name;
@@ -335,7 +337,8 @@ $('edit-more').onclick = () => {
 $('save-new').onclick = async () => {
   const name = await ask({ title: 'Nome da batida', value: 'Minha batida' });
   if (name === null) return;
-  const p = { name: name.trim().slice(0, 30) || 'Minha batida', strokes: editing.strokes, fingers: fingersOf(editing) };
+  const p = { name: name.trim().slice(0, 30) || 'Minha batida', strokes: editing.strokes, fingers: fingersOf(editing),
+    beats: editing.beats ?? state.beats, subdiv: editing.subdiv ?? state.subdiv, bpm: editing.bpm ?? state.bpm };
   state.custom.push(p);
   editing = { ...p };
   save();
@@ -343,6 +346,9 @@ $('save-new').onclick = async () => {
 };
 $('use-pattern').onclick = () => {
   state.pattern = { name: editing.name, strokes: editing.strokes, fingers: fingersOf(editing) };
+  // a batida já define compasso, notas por tempo e andamento
+  if (editing.beats) { state.beats = editing.beats; state.subdiv = editing.subdiv; }
+  if (editing.bpm) state.bpm = clamp(editing.bpm, 40, 220);
   changed();
   goBack();
 };
