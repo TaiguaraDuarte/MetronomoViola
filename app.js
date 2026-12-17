@@ -2,7 +2,7 @@ import { Metronome } from './engine.js';
 import { PRESETS, GLYPH, nextStroke, nextFinger, fingersOf, countsOf } from './patterns.js';
 
 // Versão mostrada no rodapé. Ao lançar atualização, mude aqui e no android/app/build.gradle.
-const VERSION = '1.0.4';
+const VERSION = '1.0.5';
 
 // ---------------- estado (salvo no celular) ----------------
 const DEFAULTS = {
